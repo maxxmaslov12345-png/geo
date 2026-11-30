@@ -3,55 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мої географічні дослідження: Африка</title>
+    <title>Голонасінні нашої місцевості</title>
     <style>
         body { margin: 0; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #000000; color: white; }
         
         #canvas-container { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1; }
         
         .slide-container { 
-            position: absolute; 
-            top: 0; left: 0; width: 100vw; height: 100vh; 
-            z-index: 2; 
-            display: flex; 
-            justify-content: flex-start; 
-            align-items: center; 
-            padding-left: 8%; 
-            pointer-events: none; 
-            perspective: 1000px;
-            overflow: hidden;
+            position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; 
+            z-index: 2; display: flex; justify-content: flex-start; align-items: center; 
+            padding-left: 8%; pointer-events: none; perspective: 1000px; overflow: hidden;
         }
         
         .slide { 
-            background: rgba(10, 15, 30, 0.8); 
-            backdrop-filter: blur(15px); 
-            border: 1px solid rgba(0, 210, 255, 0.4); 
-            border-radius: 20px; 
-            padding: 25px 30px; 
-            width: 85%;
-            max-width: 500px; 
-            
-            opacity: 0; 
-            pointer-events: none;
-            
-            position: absolute; 
-            box-shadow: 0 20px 50px rgba(0,0,0,0.9); 
-            max-height: 75vh;
-            
-            overflow-y: auto;
-            overflow-x: hidden; 
-            
+            background: rgba(10, 15, 30, 0.85); backdrop-filter: blur(15px); 
+            border: 1px solid rgba(0, 210, 255, 0.4); border-radius: 20px; 
+            padding: 25px 30px; width: 85%; max-width: 500px; 
+            opacity: 0; pointer-events: none; position: absolute; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9); max-height: 75vh; 
+            overflow-y: auto; overflow-x: hidden; 
             transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.7s ease;
         }
 
-        .slide::-webkit-scrollbar { width: 0px; background: transparent; }
-        
-        .slide.active { 
-            opacity: 1; 
-            transform: translateX(0) translateY(0) scale(1) !important; 
-            pointer-events: auto;
-            z-index: 10;
-        }
+        .slide::-webkit-scrollbar { width: 0px; }
+        .slide.active { opacity: 1; transform: translateX(0) translateY(0) scale(1) !important; pointer-events: auto; z-index: 10; }
 
         .fly-left { opacity: 0; transform: translateX(-150%) scale(0.8); }
         .fly-right { opacity: 0; transform: translateX(150%) scale(0.8); }
@@ -66,60 +41,21 @@
         li::marker { color: #00d2ff; }
         
         .slide-icon {
-            font-size: 80px;
-            text-align: center;
-            margin-top: 10px;
-            margin-bottom: 10px;
+            font-size: 80px; text-align: center; margin-top: 10px; margin-bottom: 10px;
             filter: drop-shadow(0 0 15px rgba(0, 210, 255, 0.8));
             animation: float 3s ease-in-out infinite;
         }
 
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-            100% { transform: translateY(0px); }
-        }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
 
-        .nav-buttons { 
-            position: fixed; 
-            bottom: 20px; 
-            left: 0;
-            width: 100%; 
-            display: flex; 
-            justify-content: center; 
-            gap: 20px; 
-            z-index: 9999; 
-        }
-        
-        button { 
-            background: rgba(0, 210, 255, 0.8); 
-            border: 2px solid #00d2ff; 
-            color: #000000; 
-            padding: 12px 30px; 
-            font-size: 1.1em; 
-            border-radius: 30px; 
-            cursor: pointer; 
-            font-weight: bold; 
-            box-shadow: 0 0 15px rgba(0,210,255,0.5);
-            transition: 0.3s;
-        }
+        .nav-buttons { position: fixed; bottom: 20px; left: 0; width: 100%; display: flex; justify-content: center; gap: 20px; z-index: 9999; }
+        button { background: rgba(0, 210, 255, 0.8); border: 2px solid #00d2ff; color: #000000; padding: 12px 30px; font-size: 1.1em; border-radius: 30px; cursor: pointer; font-weight: bold; box-shadow: 0 0 15px rgba(0,210,255,0.5); transition: 0.3s; }
         button:hover { background: #00d2ff; box-shadow: 0 0 25px rgba(0,210,255,0.9); }
 
         @media (max-width: 768px) {
-            .slide-container { 
-                justify-content: center; 
-                align-items: flex-start; 
-                padding-left: 0; 
-                padding-top: 20px;
-            }
-            .slide { 
-                max-width: 90%; 
-                padding: 15px 20px; 
-                max-height: 60vh; 
-            }
-            h1 { font-size: 1.4em; }
-            h2 { font-size: 1.2em; }
-            .slide-icon { font-size: 50px; }
+            .slide-container { justify-content: center; align-items: flex-start; padding-left: 0; padding-top: 20px; }
+            .slide { max-width: 90%; padding: 15px 20px; max-height: 60vh; }
+            h1 { font-size: 1.4em; } h2 { font-size: 1.2em; } .slide-icon { font-size: 50px; }
         }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -129,100 +65,69 @@
     <div id="canvas-container"></div>
 
     <div class="slide-container">
+        <!-- Слайд 1: Титульный -->
         <div class="slide active">
-            <h1>Мої географічні дослідження</h1>
-            <h2>Африка: материк контрастів</h2>
+            <h1>Голонасінні нашої місцевості</h1>
+            <h2>Проєкт з біології</h2>
             <p><b>Виконав:</b> учень 7-В класу<br><b>Маслов Максим</b></p>
-            <p>Африка дивує контрастами: від вологих екваторіальних лісів до найбільшої спекотної пустелі світу.</p>
+            <p>Дослідження різноманітності та значення голонасінних рослин.</p>
         </div>
 
+        <!-- Слайд 2: Туя -->
         <div class="slide">
-            <h2>Географічне положення</h2>
+            <h2>Туя (Thuja)</h2>
+            <p><b>Місце:</b> прибудинкова територія</p>
             <ul>
-                <li>Африка — другий за площею материк світу.</li>
-                <li>Омивається Атлантичним та Індійським океанами, на півночі — Середземне море.</li>
-                <li>Екватор перетинає материк майже посередині.</li>
+                <li>Вічнозелене хвойне дерево або кущ.</li>
+                <li>Листки у вигляді лусок.</li>
+                <li>Шишки дрібні, довгасті.</li>
+                <li>Широко використовується для озеленення та створення живоплотів.</li>
+            </ul>
+            <div class="slide-icon">🌲</div>
+        </div>
+
+        <!-- Слайд 3: Ель -->
+        <div class="slide">
+            <h2>Ялина (Picea)</h2>
+            <p><b>Місце:</b> приватний сектор / парк</p>
+            <ul>
+                <li>Вічнозелене хвойне дерево з конусоподібною кроною.</li>
+                <li>Голки (хвоя) жорсткі, розташовані поодиноко.</li>
+                <li>Шишки звисають донизу.</li>
+                <li>Має велике значення для лісового господарства.</li>
+            </ul>
+            <div class="slide-icon">🎄</div>
+        </div>
+
+        <!-- Слайд 4: Тополь -->
+        <div class="slide">
+            <h2>Тополя (Populus)</h2>
+            <p><b>Місце:</b> вулиці міста</p>
+            <ul>
+                <li>Листопадне дерево (покритонасінне), але часто росте поряд з хвойними.</li>
+                <li>Має характерну тріщинувату кору (як на фото).</li>
+                <li>Швидко росте, використовується для озеленення та очищення повітря.</li>
+                <li>Навесні утворює пух, який може викликати алергію.</li>
+            </ul>
+            <div class="slide-icon">🌳</div>
+        </div>
+
+        <!-- Слайд 5: Значення голонасінних -->
+        <div class="slide">
+            <h2>Значення голонасінних</h2>
+            <ul>
+                <li>Виділяють кисень та очищують повітря.</li>
+                <li>Є домівкою для багатьох тварин.</li>
+                <li>Деревина використовується в будівництві.</li>
+                <li>Захищають ґрунти від ерозії.</li>
             </ul>
             <div class="slide-icon">🌍</div>
         </div>
 
-        <div class="slide">
-            <h2>Рельєф та Кіліманджаро</h2>
-            <ul>
-                <li>Переважають плоскогір’я та височини.</li>
-                <li>На сході — рифтові западини й вулкани.</li>
-                <li>Кіліманджаро (5 895 м) — найвища вершина Африки.</li>
-            </ul>
-            <div class="slide-icon">⛰️</div>
-        </div>
-
-        <div class="slide">
-            <h2>Клімат</h2>
-            <ul>
-                <li>Біля екватора жарко й волого майже весь рік.</li>
-                <li>Далі чергуються дощовий і сухий сезони.</li>
-                <li>У тропіках опадів мало; на півночі та півдні є субтропіки.</li>
-            </ul>
-            <div class="slide-icon">☀️</div>
-        </div>
-
-        <div class="slide">
-            <h2>Пустеля Сахара</h2>
-            <ul>
-                <li>Найбільша спекотна пустеля світу.</li>
-                <li>Тут є дюни, кам’янисті плато та сухі русла.</li>
-                <li>В оазах підземна вода підтримує поселення та фінікові пальми.</li>
-            </ul>
-            <div class="slide-icon">🏜️</div>
-        </div>
-
-        <div class="slide">
-            <h2>Савани</h2>
-            <ul>
-                <li>Трав’янисті рівнини з акаціями та баобабами.</li>
-                <li>Після дощів трави зеленіють, у сухий сезон — висихають.</li>
-                <li>Травоїдні мігрують у пошуках води та корму.</li>
-            </ul>
-            <div class="slide-icon">🦒</div>
-        </div>
-
-        <div class="slide">
-            <h2>Тропічні ліси</h2>
-            <ul>
-                <li>Найбільші ліси розташовані в басейні Конго.</li>
-                <li>Тепло й рясні дощі підтримують густий ліс.</li>
-                <li>Вирубування скорочує площу лісів.</li>
-            </ul>
-            <div class="slide-icon">🌿</div>
-        </div>
-
-        <div class="slide">
-            <h2>Річки та озера</h2>
-            <ul>
-                <li>Ніл несе воду крізь посушливі райони.</li>
-                <li>Конго — повноводна річка екватора.</li>
-                <li>Озера Вікторія та Танганьїка — найбільші водойми.</li>
-            </ul>
-            <div class="slide-icon">💧</div>
-        </div>
-
-        <div class="slide">
-            <h2>Тваринний світ</h2>
-            <ul>
-                <li>У саванах живуть слони, жирафи, зебри, леви.</li>
-                <li>Бегемоти та крокодили — біля річок; горили — в лісах.</li>
-                <li>Заповідники допомагають охороняти види.</li>
-            </ul>
-            <div class="slide-icon">🐘</div>
-        </div>
-
+        <!-- Слайд 6: Висновок -->
         <div class="slide">
             <h2>Висновок</h2>
-            <ul>
-                <li>Африка поєднує пустелі, савани, ліси та гори.</li>
-                <li>Клімат формує природні зони та життя людей.</li>
-                <li>Охорона природи важлива для майбутнього материка.</li>
-            </ul>
+            <p>Голонасінні рослини є важливою частиною нашої екосистеми. Вони прикрашають наші вулиці, очищують повітря та забезпечують людство цінними ресурсами.</p>
             <p style="text-align: center; margin-top: 20px; font-size: 1.5em; color: #00d2ff;"><b>Дякую за увагу!</b></p>
         </div>
     </div>
@@ -248,11 +153,7 @@
         const textureLoader = new THREE.TextureLoader();
         const earthTexture = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg');
         
-        const earthMaterial = new THREE.MeshPhongMaterial({ 
-            map: earthTexture, 
-            bumpScale: 0.05,
-            emissive: 0x111122 
-        });
+        const earthMaterial = new THREE.MeshPhongMaterial({ map: earthTexture, bumpScale: 0.05, emissive: 0x111122 });
         const earth = new THREE.Mesh(earthGeometry, earthMaterial);
         
         if (window.innerWidth > 768) {
@@ -269,9 +170,7 @@
         const starsGeometry = new THREE.BufferGeometry();
         const starsCount = 4000;
         const starsPos = new Float32Array(starsCount * 3);
-        for(let i = 0; i < starsCount * 3; i++) {
-            starsPos[i] = (Math.random() - 0.5) * 300; 
-        }
+        for(let i = 0; i < starsCount * 3; i++) { starsPos[i] = (Math.random() - 0.5) * 300; }
         starsGeometry.setAttribute('position', new THREE.BufferAttribute(starsPos, 3));
         const starsMaterial = new THREE.PointsMaterial({ size: 0.4, color: 0xffffff, transparent: true, opacity: 0.8 });
         const stars = new THREE.Points(starsGeometry, starsMaterial);
@@ -288,7 +187,6 @@
         // --- АНИМАЦИЯ ---
         function animate() {
             requestAnimationFrame(animate);
-            
             earth.rotation.y += 0.0015;
             stars.rotation.y += 0.0001;
 
@@ -300,7 +198,6 @@
                 camera.position.y = Math.sin(Date.now() * 0.0003) * 2 + 5; 
             }
             camera.lookAt(0, 0, 0);
-            
             renderer.render(scene, camera);
         }
         animate();
