@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Різноманіття конструкцій органайзерів</title>
     <style>
-        body { margin: 0; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: radial-gradient(circle at center, #1a1525 0%, #000000 100%); color: white; }
+        body { margin: 0; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #050505; color: white; }
+        
         #canvas-container { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1; }
         
         .slide-container { 
@@ -49,7 +50,6 @@
         }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <!-- Загрузчик моделей -->
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 </head>
 <body>
@@ -107,7 +107,6 @@
     </div>
 
     <script>
-        // --- 3D СЦЕНА ---
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
         const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
@@ -117,7 +116,6 @@
         renderer.shadowMap.enabled = true;
         document.getElementById('canvas-container').appendChild(renderer.domElement);
 
-        // Освещение
         scene.add(new THREE.AmbientLight(0xffffff, 1.0)); 
         const sunLight = new THREE.DirectionalLight(0xffffff, 2);
         sunLight.position.set(10, 20, 10);
@@ -128,7 +126,6 @@
         rimLight.position.set(0, -5, 0);
         scene.add(rimLight);
 
-        // Частицы на фоне
         const particlesGeometry = new THREE.BufferGeometry();
         const particlesCount = 1000;
         const posArray = new Float32Array(particlesCount * 3);
@@ -138,48 +135,40 @@
         const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
         scene.add(particlesMesh);
 
-        // --- ЗАГРУЗКА ТВОИХ МОДЕЛЕЙ ---
         const loader = new THREE.GLTFLoader();
-        const modelsGroup = new THREE.Group();
-        scene.add(modelsGroup);
+        let loadedModel = null;
 
-        // Модель 1 (настольный)
         loader.load('model1.glb', function (gltf) {
-            const model = gltf.scene;
-            model.scale.set(2, 2, 2); // Если модель маленькая - увеличь (например 5,5,5)
-            model.position.set(-6, -1, -5);
-            model.traverse((child) => { if (child.isMesh) { child.castShadow = true; child.receiveShadow = true; } });
-            modelsGroup.add(model);
-        }, undefined, (err) => console.log("Модель 1 не загружена (нет файла?)"));
-
-        // Модель 2 (папка)
-        loader.load('model2.glb', function (gltf) {
-            const model = gltf.scene;
-            model.scale.set(2, 2, 2);
-            model.position.set(5, -1, -7);
-            model.rotation.y = -0.5;
-            model.traverse((child) => { if (child.isMesh) { child.castShadow = true; child.receiveShadow = true; } });
-            modelsGroup.add(model);
-        }, undefined, (err) => console.log("Модель 2 не загружена (нет файла?)"));
-
-        // Модель 3 (рулон)
-        loader.load('model3.glb', function (gltf) {
-            const model = gltf.scene;
-            model.scale.set(2, 2, 2);
-            model.position.set(-2, -1, -10);
-            model.rotation.y = 0.8;
-            model.traverse((child) => { if (child.isMesh) { child.castShadow = true; child.receiveShadow = true; } });
-            modelsGroup.add(model);
-        }, undefined, (err) => console.log("Модель 3 не загружена (нет файла?)"));
+            loadedModel = gltf.scene;
+            
+            // Масштаб (если модель слишком маленькая - увеличь до 10)
+            loadedModel.scale.set(5, 5, 5);
+            
+            // Центрируем модель
+            loadedModel.position.set(0, 0, 0);
+            
+            loadedModel.traverse((child) => {
+                if (child.isMesh) {
+                    child.castShadow = true;
+                    child.receiveShadow = true;
+                }
+            });
+            
+            scene.add(loadedModel);
+        }, undefined, function (error) {
+            console.error('Ошибка загрузки модели:', error);
+        });
 
         camera.position.z = 15;
-        camera.position.y = 5;
+        camera.position.y = 2;
 
-        // --- АНИМАЦИЯ ---
         function animate() {
             requestAnimationFrame(animate);
             
-            modelsGroup.rotation.y += 0.002; // Вращаем группу моделей
+            if (loadedModel) {
+                loadedModel.rotation.y += 0.005;
+            }
+            
             particlesMesh.rotation.y += 0.001;
 
             if (window.innerWidth > 768) {
@@ -199,7 +188,6 @@
             renderer.setSize(window.innerWidth, window.innerHeight);
         });
 
-        // --- ЛОГИКА ПЕРЕЛИСТЫВАНИЯ ---
         let currentSlide = 0;
         const slides = document.querySelectorAll('.slide');
 
