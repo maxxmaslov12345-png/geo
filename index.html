@@ -141,11 +141,11 @@
         loader.load('model1.glb', function (gltf) {
             loadedModel = gltf.scene;
             
-            // Увеличиваем модель (15 = большой размер, если слишком большой - поставь 10)
-            loadedModel.scale.set(100, 100, 100);
+            // Увеличили в 3 раза (было 100)
+            loadedModel.scale.set(300, 300, 300);
             
-            // Центрируем модель
-            loadedModel.position.set(0, 0, 0);
+            // Опустили ниже (было -5)
+            loadedModel.position.set(0, -12, 0);
             
             loadedModel.traverse((child) => {
                 if (child.isMesh) {
@@ -159,8 +159,7 @@
             console.error('Ошибка загрузки модели:', error);
         });
 
-        // Камера
-        camera.position.z = 25; // Отодвинули камеру, чтобы большая модель влезла
+        camera.position.z = 25; 
         camera.position.y = 5;
 
         function animate() {
