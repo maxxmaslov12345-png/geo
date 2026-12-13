@@ -141,11 +141,10 @@
         loader.load('model1.glb', function (gltf) {
             loadedModel = gltf.scene;
             
-            // Оптимальный масштаб (чтобы не было гигантским)
             loadedModel.scale.set(20, 20, 20);
             
-            // Опускаем немного вниз, чтобы не перекрывать текст
-            loadedModel.position.set(0, -2, 0);
+            // Опускаем модель чуть ниже, чтобы не закрывать текст (было -2, стало -8)
+            loadedModel.position.set(0, -8, 0);
             
             loadedModel.traverse((child) => {
                 if (child.isMesh) {
@@ -159,7 +158,6 @@
             console.error('Ошибка загрузки модели:', error);
         });
 
-        // Отодвигаем камеру подальше (было 25, стало 40)
         camera.position.z = 40; 
         camera.position.y = 5;
 
