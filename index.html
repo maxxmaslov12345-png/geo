@@ -141,8 +141,8 @@
         loader.load('model1.glb', function (gltf) {
             loadedModel = gltf.scene;
             
-            // Масштаб (если модель слишком маленькая - увеличь до 10)
-            loadedModel.scale.set(5, 5, 5);
+            // Увеличиваем модель (15 = большой размер, если слишком большой - поставь 10)
+            loadedModel.scale.set(15, 15, 15);
             
             // Центрируем модель
             loadedModel.position.set(0, 0, 0);
@@ -159,8 +159,9 @@
             console.error('Ошибка загрузки модели:', error);
         });
 
-        camera.position.z = 15;
-        camera.position.y = 2;
+        // Камера
+        camera.position.z = 25; // Отодвинули камеру, чтобы большая модель влезла
+        camera.position.y = 5;
 
         function animate() {
             requestAnimationFrame(animate);
